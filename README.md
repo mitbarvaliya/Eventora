@@ -1,59 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Eventora
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Eventora is a complete event management platform built with Laravel 12. It brings the entire lifecycle of an event into one place — from the first time a visitor discovers an event, through availability checks and booking, to the final delivery of a polished celebration. The application is designed for event teams who need a clean public-facing website and a powerful back office without maintaining two separate systems.
 
-## About Laravel
+## What it does
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Visitors can browse a catalogue of events, explore photo galleries, read stories from the blog, leave reviews, and check whether a date is free before they book. The booking flow is intentionally simple: choose an event, submit the details, and receive a confirmation page with everything needed for the day. Every booking also unlocks a private client portal where customers can review approvals, upload documents, message the planning team, approve photos, and add the event directly to their calendar in iCal, Google Calendar, or Outlook format.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Behind the scenes, the admin area gives the team full control. Events, categories, galleries, packages, sliders, testimonials, FAQs, and blog posts are all editable from a consistent interface. Bookings can be managed on a calendar, enriched with tasks, assigned to vendors, and tracked through approvals and messages. Availability blocks prevent double-booking, while analytics and exportable reports make it easy to understand how the business is performing.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key features
 
-## Learning Laravel
+- **Public site** — event listings with detail pages, galleries, availability checker, booking flow, blog, reviews, and contact inquiries.
+- **Client portal** — a per-booking space for messages, documents, approvals, photo sign-off, and calendar exports.
+- **Admin dashboard** — a permission-driven back office for content, bookings, vendors, users, roles, and site settings.
+- **Access control** — role and permission middleware protect every administrative action.
+- **Analytics** — visit and booking insights with CSV export.
+- **SEO ready** — dynamic sitemap generation and configurable SEO metadata.
+- **Chat assistant** — an endpoint for answering visitor questions.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Technology
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Eventora is built on **PHP 8.2** and **Laravel 12**, using Blade templates for the interface and Vite for front-end assets. Data is stored in **MySQL**, with database-backed sessions, cache, and queues. The admin styling lives in `public/css/admin.css`, and the public interface is styled with Tailwind-inspired utility classes.
 
-## Laravel Sponsors
+## Getting started
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Clone the repository, install the PHP dependencies, and copy the example environment file:
 
-### Premium Partners
+```bash
+git clone https://github.com/mitbarvaliya/Eventora.git
+cd Eventora
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Create a MySQL database named `event_management_db` and update the `DB_*` values in `.env` to match your local setup. Then migrate, seed, link storage, and start the development server:
 
-## Contributing
+```bash
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The site will be available at `http://localhost:8000`. Log in with a seeded admin account to explore the dashboard. For a complete reset, the project also provides a single `composer setup` command that runs installation, key generation, migrations, seeding, and storage linking in one step.
 
-## Code of Conduct
+## Testing
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The project includes PHPUnit feature and unit tests. Run them with:
 
-## Security Vulnerabilities
+```bash
+composer test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Project structure
+
+Application logic lives in `app/Http/Controllers`, with models in `app/Models` and shared helpers in `app/helpers.php`. Database migrations and seeders are in `database/`, routes are defined in `routes/web.php`, and the views are organized under `resources/views` into public pages, admin screens, and reusable components. Uploaded images are served through the public `storage` link.
+
+## Security note
+
+The real `.env` file is intentionally excluded from version control. Only `.env.example` is committed, so credentials never leave your machine. Generate a new application key and configure your own database and mail services after cloning.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Eventora is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
